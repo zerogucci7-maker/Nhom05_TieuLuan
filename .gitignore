@@ -221,3 +221,21 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+# Du lieu Cosmetics Shop dung luong lon
+data/raw/2020-*.csv
+
+# Du lieu da xu ly luu tren Google Drive
+data/processed/*
+!data/processed/README.md
+
+# Moi truong Python
+.venv/
+
+# Cau hinh PyCharm
+.idea/
+
+# Thong tin bao mat
+.env
+
+# File tam cua Jupyter
+.ipynb_checkpoints/
