@@ -11,7 +11,6 @@ def lay_luot_xem_wikimedia(bai_viet, bat_dau, ket_thuc,
     và lưu dữ liệu JSON gốc.
 
     Người phụ trách: Diễm My
-    AI hỗ trợ: ChatGPT
     """
 
     tep_json = Path(tep_json)
@@ -174,7 +173,6 @@ def danh_gia_phan_lop(model, X_test, y_test):
     Danh gia mo hinh phan lop tren tap Test.
 
     Nguoi phu trach: Diem My
-    AI ho tro: ChatGPT
     """
     from sklearn.metrics import (
         accuracy_score,
