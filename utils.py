@@ -169,3 +169,30 @@ def tao_bang_phien(df_sach, moc_su_kien=2):
     bang_phien["mua_sau_moc"] = (bang_phien["tong_mua_sau_moc"] > 0).astype("uint8")
 
     return bang_phien.drop(columns=["thoi_diem_dau", "thoi_diem_cuoi", "tong_mua_sau_moc"])
+def danh_gia_phan_lop(model, X_test, y_test):
+    """
+    Danh gia mo hinh phan lop tren tap Test.
+
+    Nguoi phu trach: Diem My
+    AI ho tro: ChatGPT
+    """
+    from sklearn.metrics import (
+        accuracy_score,
+        precision_score,
+        recall_score,
+        f1_score,
+        roc_auc_score,
+        average_precision_score
+    )
+
+    y_pred = model.predict(X_test)
+    y_prob = model.predict_proba(X_test)[:, 1]
+
+    return {
+        "Accuracy": accuracy_score(y_test, y_pred),
+        "Precision": precision_score(y_test, y_pred, zero_division=0),
+        "Recall": recall_score(y_test, y_pred),
+        "F1-score": f1_score(y_test, y_pred),
+        "ROC-AUC": roc_auc_score(y_test, y_prob),
+        "AP": average_precision_score(y_test, y_prob)
+    }
