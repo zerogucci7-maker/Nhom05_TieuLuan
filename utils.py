@@ -293,3 +293,44 @@ def danh_gia_phan_lop(model, X_test, y_test):
         "ROC-AUC": roc_auc_score(y_test, y_prob),
         "AP": average_precision_score(y_test, y_prob)
     }
+"""
+    Hàm dùng trong EDA và dashboard
+    Nguoi phu trach: Dang Khoi
+    AI ho tro: ChatGPT
+    """
+def canvas(title):
+    """Tạo và trả về trục Matplotlib với tiêu đề và định dạng chung của EDA."""
+    import matplotlib.pyplot as plt
+
+    fig, ax = plt.subplots(figsize=(10, 4.6), layout="constrained")
+    ax.set_title(title, loc="left", pad=18, weight="bold", fontsize=15, color="#183655")
+    ax.grid(axis="y", color="#DFE7ED", lw=0.8)
+    ax.set_axisbelow(True)
+    return ax
+
+
+def pct(x):
+    """Định dạng tỷ lệ dạng thập phân thành chuỗi phần trăm, ví dụ 0.9202 thành 92,02%."""
+    return f"{x:.2%}".replace(".", ",")
+
+
+def loc_phien_du_dieu_kien(df):
+    """Trả về bản sao các phiên có đủ hai sự kiện xem, thêm hoặc xóa giỏ trước mốc Q2.
+
+    Mỗi dòng là một phiên. Loại phiên thiếu số đếm ở bất kỳ hành vi nào.
+    """
+    cot = ["view_truoc_moc", "cart_truoc_moc", "remove_truoc_moc"]
+    tong = df[cot].sum(axis=1, skipna=False)
+    return df.loc[tong.eq(2)].copy()
+
+
+def phan_nhom_tan_suat(so_phien):
+    """Phân nhóm Series số phiên cho Q3, trả về Series phân loại có thứ tự.
+
+    Các nhóm gồm 1, 2–3, 4–9 và từ 10 phiên. Số phiên thiếu hoặc không dương
+    không được gán nhóm.
+    """
+    import pandas as pd
+
+    labels = ["1 phiên", "2–3 phiên", "4–9 phiên", "Từ 10 phiên"]
+    return pd.cut(so_phien, bins=[0, 1, 3, 9, float("inf")], labels=labels)
